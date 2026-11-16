@@ -230,11 +230,11 @@ describe('cardPalette', () => {
   it('is the app’s dark or light look with the accent, darker accent text on light paper', () => {
     const dark = cardPalette('dark', '#30d158')
     const light = cardPalette('light', '#30d158')
-    expect(dark).toMatchObject({ bg: '#0b0a09', surface: '#1d1b19', label: '#ffffff', acc: '#30d158', accText: '#30d158' })
+    expect(dark).toMatchObject({ bg: '#0a0910', surface: '#1b1926', label: '#ffffff', acc: '#30d158', accText: '#30d158' })
     expect(light).toMatchObject({ bg: '#f2f2f7', surface: '#ffffff', label: '#000000', acc: '#30d158' })
     expect(light.accText).not.toBe('#30d158')
     expect(parseColor(light.accText)[1]).toBeLessThan(parseColor('#30d158')[1])
-    expect(cardPalette('dark', 'nonsense').acc).toBe('#ff6a1f')
+    expect(cardPalette('dark', 'nonsense').acc).toBe('#7c3aed')
   })
 })
 

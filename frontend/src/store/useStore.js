@@ -90,7 +90,7 @@ const gainedWorkoutMedia = (prev, next) => {
 }
 export const DEF = {
   unit: 'kg', restSec: 90, restPauseSec: 15, sound: true, soundOnSilent: false, vibrateOnSilent: false, timerFlash: false, timedSetOvertime: false, keepAwake: true, lang: 'en',
-  theme: 'dark', accent: 'orange', body: 'male', targetW: null,
+  theme: 'dark', accent: 'violet', body: 'male', targetW: null,
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
   bodyweight: [], routines: [], week: {}, dayPlan: {},
@@ -320,7 +320,7 @@ const detectedLang = () => {
     const base = (navigator.language || '').toLowerCase().split('-')[0]
     if (RTL_LANGS.has(base)) return base
   } catch (e) { /* ignore */ }
-  return 'en'
+  return 'fr'
 }
 
 // A copy started from nothing on this device. `langAuto` marks its language as one nobody has
@@ -2015,7 +2015,15 @@ export const useStore = create((set, get) => {
     async resetDemo() {
       const { buildDemoState } = await import('../lib/demoSeed.js')
       markOwed(false)
-      persist(Object.assign(clone(DEF), buildDemoState()), false)
+      // Makasi's demo speaks French: langAuto (no language picked yet) opens it in the default,
+      // and the seed's routine names, which are ordinary user routines and never translated,
+      // are given French ones here. The seed itself keeps the English names its fixtures read.
+      const demo = buildDemoState()
+      const FR = { 'Push Day': 'Poussée', 'Pull Day': 'Tirage', 'Leg Day': 'Jambes' }
+      const fr = n => FR[n] || n
+      demo.routines = demo.routines.map(r => ({ ...r, name: fr(r.name) }))
+      demo.workouts = demo.workouts.map(w => ({ ...w, name: fr(w.name) }))
+      persist(Object.assign(clone(DEF), { langAuto: true }, demo), false)
       // The demo's photos and videos were only ever in this browser, and the reset takes them too.
       await mediaStore.clearAll().catch(() => {})
     },

@@ -20,7 +20,7 @@ export const toPng = canvas => new Promise(resolve => {
 
 /** The accent the app is showing right now, read off the root element. */
 export function currentAccent() {
-  try { return getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#ff6a1f' } catch (e) { return '#ff6a1f' }
+  try { return getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#7c3aed' } catch (e) { return '#7c3aed' }
 }
 export const isRtl = () => typeof document !== 'undefined' && document.documentElement.dir === 'rtl'
 

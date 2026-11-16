@@ -42,12 +42,12 @@ export function mixColor(a, b, p) {
   return `rgb(${ch(0)}, ${ch(1)}, ${ch(2)})`
 }
 
-export function cardPalette(style, acc = '#ff6a1f') {
+export function cardPalette(style, acc = '#7c3aed') {
   const light = style === 'light'
-  const a = parseColor(acc) ? acc : '#ff6a1f'
+  const a = parseColor(acc) ? acc : '#7c3aed'
   return light
     ? { bg: '#f2f2f7', surface: '#ffffff', tile: '#f2f2f7', label: '#000000', label2: '#6c6c70', acc: a, accText: mixColor(a, '#000000', 0.62), sep: '#e5e5ea', light: true }
-    : { bg: '#0b0a09', surface: '#1d1b19', tile: '#2c2926', label: '#ffffff', label2: '#98989f', acc: a, accText: a, sep: '#38383a', light: false }
+    : { bg: '#0a0910', surface: '#1b1926', tile: '#2a2737', label: '#ffffff', label2: '#98989f', acc: a, accText: a, sep: '#38383a', light: false }
 }
 
 // The dumbbell of the app icon (public/icon-512.png) on a 208×72 grid, centred on 0,0.

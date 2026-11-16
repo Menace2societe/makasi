@@ -33,11 +33,11 @@ export function matchLocale(tag) {
 }
 
 /** The language a copy that never chose one should be in, or null for a copy that chose. */
+// Makasi speaks French first: the instance's DEFAULT_LANG, otherwise French. The browser's own
+// languages are not consulted; anyone can still pick another language in Settings.
 export function autoLang(S, config, navLangs = []) {
   if (!S || S.langAuto !== true) return null
-  return matchLocale(config?.default_lang)
-    || (navLangs || []).map(matchLocale).find(Boolean)
-    || 'en'
+  return matchLocale(config?.default_lang) || 'fr'
 }
 
 // The instance's DEFAULT_LANG as last seen on this device, so a boot does not show the browser's
@@ -62,7 +62,8 @@ export function effectiveLang(S, config, navLangs = browserLangs()) {
   let cfg = config
   if (!cfg) {
     const seen = cachedDefaultLang()
-    if (seen === null) return own
+    // Nothing seen yet (or no server at all, as in the demo): Makasi's own default, French.
+    if (seen === null) return autoLang(S, {}, navLangs) || own
     cfg = { default_lang: seen }
   }
   return autoLang(S, cfg, navLangs) || own

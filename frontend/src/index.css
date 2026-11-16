@@ -19,16 +19,16 @@
 /* ---------------------------------------------------------------- tokens -- */
 :root {
   /* surfaces — dark is the default */
-  --bg:        #0b0a09;
-  --bg-el:     #12110f;   /* elevated backdrop (sheets, bars) */
-  --surface:   #1d1b19;   /* card / grouped-list fill */
-  --surface-2: #2c2926;   /* pressed + nested fill */
-  --surface-3: #3b3733;   /* controls (segmented track, switch off) */
+  --bg:        #0a0910;
+  --bg-el:     #121019;   /* elevated backdrop (sheets, bars) */
+  --surface:   #1b1926;   /* card / grouped-list fill */
+  --surface-2: #2a2737;   /* pressed + nested fill */
+  --surface-3: #3a3648;   /* controls (segmented track, switch off) */
   /* Things that float over the page (the tour bubble, a dialog, the rest timer, a chart's tooltip,
      the back-to-top button): one step lighter than a card and edged with a hairline of light, so
      in the dark theme they read as lifted rather than as one more card under a shadow you cannot
      see on black (redesign 1.4.5, P11). In the light theme white with the shadow does that. */
-  --surface-raised: #2c2926;
+  --surface-raised: #2a2737;
   --raised-line: rgba(255,255,255,.09);
 
   /* text */
@@ -49,10 +49,13 @@
   --purple:#bf5af2; --mint:#63e6e2; --brown:#ac8e68; --grey:#8e8e93;
 
   /* accent (per-account, synced) */
-  --ember:#ff6a1f;   /* Makasi: the brand accent */
-  --acc:  var(--ember);
-  --acc-2:#c2410c;
-  --on-acc:#000000;
+  --ember:#ff6a1f;   /* the orange preset */
+  --brand:#7c3aed;   /* Makasi: neon violet, the brand accent */
+  --xp:#ffd60a;      /* Makasi: XP, levels and rewards */
+  --brand-ink:#a78bfa; /* the brand as text on the dark page: 7:1 */
+  --acc:  var(--brand);
+  --acc-2:#5b21b6;
+  --on-acc:#ffffff;
   --acc-soft: color-mix(in srgb, var(--acc) 16%, transparent);
   --acc-line: color-mix(in srgb, var(--acc) 38%, transparent);
   /* The accent as text, an icon or a focus ring: the accent itself in the dark theme. In the light
@@ -137,7 +140,7 @@
   --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500;
   --yellow:#ffcc00; --teal:#30b0c7; --indigo:#5856d6; --pink:#ff2d55;
   --purple:#af52de; --mint:#00c7be; --brown:#a2845e; --grey:#8e8e93;
-  --acc-2:#c2410c;
+  --acc-2:#5b21b6;
   --on-acc:#ffffff;
 }
 
@@ -145,7 +148,7 @@
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
 :root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
 :root[data-accent="orange"]{ --acc:var(--ember); --acc-2:#c2410c; --on-acc:#000 }
-:root[data-accent="violet"]{ --acc:var(--purple); --acc-2:#8944ab; --on-acc:#fff }
+:root[data-accent="violet"]{ --acc:var(--brand); --acc-2:#5b21b6; --on-acc:#fff; --acc-ink:var(--brand-ink) }
 :root[data-accent="pink"]  { --acc:var(--pink);   --acc-2:#d70036; --on-acc:#fff }
 :root[data-accent="red"]   { --acc:var(--red);    --acc-2:#d70015; --on-acc:#fff }
 :root[data-accent="teal"]  { --acc:var(--teal);   --acc-2:#0071a4; --on-acc:#000 }
@@ -156,7 +159,7 @@
 :root[data-theme="light"][data-accent="lime"]  { --acc-ink:#1a7f37 }
 :root[data-theme="light"][data-accent="sky"]   { --acc-ink:#0062cc }
 :root[data-theme="light"][data-accent="orange"]{ --acc-ink:#b13c00 }
-:root[data-theme="light"][data-accent="violet"]{ --acc-ink:#8944ab }
+:root[data-theme="light"][data-accent="violet"]{ --acc-ink:#6d28d9 }
 :root[data-theme="light"][data-accent="pink"]  { --acc-ink:#d70036 }
 :root[data-theme="light"][data-accent="red"]   { --acc-ink:#d70015 }
 :root[data-theme="light"][data-accent="teal"]  { --acc-ink:#0071a4 }
@@ -182,7 +185,7 @@
    takes black text there; the darker light-theme ones keep the inks chosen above. */
 @media (prefers-contrast: more){
   :root{
-    --blue:#5cb8ff; --green:#4ad968; --red:#ff6165; --orange:#ffa056; --ember:#ff8a4c;
+    --blue:#5cb8ff; --green:#4ad968; --red:#ff6165; --orange:#ffa056; --ember:#ff8a4c; --brand:#a78bfa; --xp:#ffe14d;
     --yellow:#fedf43; --teal:#3bddec; --indigo:#a7aaff; --pink:#ff8ac4;
     --purple:#ea8dff; --mint:#54dfcb; --brown:#dba679; --grey:#aeaeb2;
     --label-2:rgba(235,235,245,.78); --label-3:rgba(235,235,245,.55); --label-4:rgba(235,235,245,.36);
@@ -191,7 +194,7 @@
   }
   :root:not([data-theme="light"]){ --on-acc:#000 }
   :root[data-theme="light"]{
-    --blue:#1e6ef4; --green:#008932; --red:#e9152d; --orange:#c55300; --ember:#cc5200;
+    --blue:#1e6ef4; --green:#008932; --red:#e9152d; --orange:#c55300; --ember:#cc5200; --brand:#6d28d9; --xp:#a16a00;
     --yellow:#a16a00; --teal:#008198; --indigo:#564ade; --pink:#e7124d;
     --purple:#b02fc2; --mint:#008575; --brown:#956d51; --grey:#6c6c70;
     --label-2:rgba(60,60,67,.82); --label-3:rgba(60,60,67,.6); --label-4:rgba(60,60,67,.4);
@@ -3275,9 +3278,89 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 }
 
 /* ---------------------------------------------------------------- Makasi -- */
-/* The brand layer: an ember accent on warm near-black, heavy tight titles, and the browser's own
+/* The brand layer: a neon violet accent on violet-black, yellow for XP, heavy tight titles, and the browser's own
    surfaces (selection, caret) drawn from the same palette. */
-::selection{background:rgba(255,106,31,.38);background:color-mix(in srgb, var(--acc) 38%, transparent);color:var(--label)}
+::selection{background:rgba(124,58,237,.42);background:color-mix(in srgb, var(--acc) 38%, transparent);color:var(--label)}
 input,textarea{caret-color:var(--acc-ink)}
 .brand-word{font-weight:850;letter-spacing:-.04em;line-height:1}
 .brand-word .brand-si{color:var(--acc-ink)}
+
+/* ---------------------------------------------------------- Makasi game -- */
+/* The game layer. Controls you press have a floor under them: a solid lip in their own darker
+   shade that the face drops onto when pressed, the way an arcade button travels. Bars are fat
+   and lit from above. Kept to things you act on and things that fill up, so lists and reading
+   stay as quiet as before. */
+:root{
+  --lip:4px;                       /* how far a pressable face sits above its floor */
+  --lip-dark:rgba(0,0,0,.42);      /* the floor under a neutral control */
+  --r-card:18px;
+}
+:root[data-theme="light"]{--lip-dark:rgba(0,0,0,.14)}
+
+.btn{font-weight:700;letter-spacing:-.006em;border-radius:14px;
+  box-shadow:0 var(--lip) 0 var(--lip-dark);margin-bottom:var(--lip);
+  transition:transform 90ms var(--ease),box-shadow 90ms var(--ease),background var(--fast),opacity var(--fast)}
+.btn.primary{box-shadow:0 var(--lip) 0 var(--acc-2)}
+.btn.tinted{box-shadow:0 var(--lip) 0 rgba(0,0,0,.3);box-shadow:0 var(--lip) 0 color-mix(in srgb,var(--acc) 26%,var(--bg))}
+.btn:active,.btn.primary:active{transform:translateY(var(--lip));box-shadow:0 0 0 transparent}
+.btn.primary:active{background:var(--acc)}
+.btn.ghost,.btn.plain{box-shadow:none;margin-bottom:0}
+.btn.ghost:active,.btn.plain:active{transform:scale(var(--press-scale))}
+.btn.sm,.btn.xs{--lip:3px;border-radius:11px}
+.btn:disabled{box-shadow:none}
+
+/* the Start disc in the tab bar: the one big round arcade button */
+#tabbar button.start .cir{box-shadow:0 5px 0 var(--acc-2),0 10px 20px -8px rgba(0,0,0,.6);
+  transition:transform 90ms var(--ease),box-shadow 90ms var(--ease)}
+#tabbar button.start:active .cir{transform:translateY(5px);box-shadow:0 0 0 var(--acc-2),0 4px 10px -6px rgba(0,0,0,.6)}
+#tabbar button.start.rec .cir{box-shadow:0 5px 0 #b35c00,0 10px 20px -8px rgba(0,0,0,.6)}
+
+/* cards sit on the page like tiles */
+.card{box-shadow:0 3px 0 var(--lip-dark)}
+
+/* progress that fills: fat, rounded, lit from above */
+.pbar{height:12px;box-shadow:inset 0 2px 0 rgba(0,0,0,.28)}
+.pbar i{box-shadow:inset 0 3px 0 rgba(255,255,255,.28)}
+
+/* the tag that says Start on today's row reads as a button, not a label */
+.tag.acc{background:var(--acc);color:var(--on-acc);font-weight:800;box-shadow:0 3px 0 var(--acc-2)}
+
+/* ---- the level card (components/LevelCard.jsx) ---- */
+.lvl-card{position:relative;overflow:hidden;padding:16px 16px 14px}
+.lvl-row{display:flex;align-items:center;gap:14px}
+.lvl-main{flex:1;min-width:0}
+.lvl-badge{flex:none;display:block;overflow:visible}
+.lvl-badge-side{fill:#b88a00}
+.lvl-badge-face{fill:var(--xp)}
+.lvl-badge-rim{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3}
+.lvl-badge text{fill:#1c1400;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.lvl-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.lvl-rank{font-size:var(--fs-title2);font-weight:850;letter-spacing:-.03em;line-height:1.1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvl-num{flex:none;font-size:var(--fs-footnote);font-weight:700;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.lvl-bar{height:16px;border-radius:99px;background:var(--surface-2);overflow:hidden;
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.3)}
+:root[data-theme="light"] .lvl-bar{background:var(--surface-3)}
+.lvl-bar i{display:block;height:100%;border-radius:inherit;background:var(--xp);transform-origin:left center;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.3);transition:transform 900ms cubic-bezier(.16,1,.3,1)}
+[dir="rtl"] .lvl-bar i{transform-origin:right center}
+.lvl-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:var(--fs-footnote);
+  color:var(--label-2);font-variant-numeric:tabular-nums}
+.lvl-meta .lvl-total{flex:none}
+.lvl-rule{margin-top:10px;padding-top:10px;border-top:var(--hair) solid var(--sep)}
+@media (max-width:360px){.lvl-meta{flex-direction:column;gap:2px}}
+
+/* level-up: one moment, the card's own. A ring of light opens behind the news and settles. */
+.lvl-up{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;
+  margin:-4px -4px 14px;padding:14px 12px;border-radius:14px;background:var(--acc-soft);color:var(--label);
+  animation:lvl-up-in 520ms cubic-bezier(.16,1,.3,1) both}
+.lvl-up strong{font-size:var(--fs-title2);font-weight:900;letter-spacing:-.03em;color:var(--acc-ink)}
+.lvl-up span:last-child{font-size:var(--fs-subhead);color:var(--label-2)}
+.lvl-up-burst{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,10,.45),transparent);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 45%,transparent),transparent);
+  animation:lvl-burst 900ms cubic-bezier(.16,1,.3,1) both}
+.lvl-card.party .lvl-badge{animation:lvl-pop 640ms cubic-bezier(.34,1.56,.64,1) 120ms both}
+@keyframes lvl-up-in{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lvl-burst{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+@keyframes lvl-pop{0%{transform:scale(.7) rotate(-8deg)}100%{transform:none}}
